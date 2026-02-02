@@ -1,0 +1,173 @@
+DailyRewardDayWidget < Panel
+  size: 85 110
+  margin: 3
+  image-source: /images/ui/panel_side
+  image-border: 2
+  
+  $on:
+    background-color: #00FF0033
+  
+  $disabled:
+    opacity: 0.6
+
+    Label
+      id: dayNumberLabel
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 3
+      font: verdana-10px-bold
+      color: #FFD700
+      text-align: center
+      !text: tr('Day') .. ' 1'
+
+  Item
+    id: rewardItem
+    anchors.top: dayNumberLabel.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 3
+    size: 40 40
+    virtual: true
+
+  Label
+    id: rewardNameLabel
+    anchors.top: rewardItem.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 3
+    margin-left: 3
+    margin-right: 3
+    margin-bottom: 3
+    font: verdana-8px
+    color: #AAAAAA
+    text-align: center
+    text-wrap: true
+    !text: tr('Reward')
+
+  Label
+    id: collectedLabel
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 2
+    margin-right: 2
+    font: verdana-8px-bold
+    color: #00FF00
+    text-align: center
+    !text: tr('✓')
+    visible: false
+
+LiveMainWindow
+  id: dailyRewardWindow
+  !text: tr('Daily Reward')
+  size: 700 260
+  &static: true
+  $mobile:
+    size: 600 400
+
+  @onEnter: modules.game_dailyreward.hide()
+  @onEscape: modules.game_dailyreward.hide()
+  @onClose: modules.game_dailyreward.hide()
+
+  Panel
+    id: headerPanel
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 45
+    padding: 8
+
+    Label
+      id: dayLabel
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      font: verdana-12px-bold
+      color: #FFD700
+      text-align: center
+      !text: tr('Day') .. ' 1'
+
+    Label
+      id: streakLabel
+      anchors.top: dayLabel.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 3
+      font: verdana-10px
+      color: #AAAAAA
+      text-align: center
+      !text: tr('Streak') .. ': 0 ' .. tr('days')
+
+  HorizontalSeparator
+    anchors.top: headerPanel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 5
+    margin-left: 10
+    margin-right: 10
+
+  ScrollablePanel
+    id: rewardsScrollPanel
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: statusPanel.top
+    margin-top: 5
+    margin-left: 10
+    margin-right: 10
+    margin-bottom: 5
+
+    Panel
+      id: rewardsContainer
+      anchors.fill: parent
+      layout:
+        type: horizontalBox
+        fit-children: true
+        spacing: 5
+
+  Panel
+    id: statusPanel
+    anchors.bottom: buttonsPanel.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 35
+    padding: 5
+
+    Label
+      id: statusLabel
+      anchors.fill: parent
+      font: verdana-10px
+      color: #00ff00
+      text-align: center
+      text-wrap: true
+      !text: tr('Click the button to collect your daily reward!')
+
+  HorizontalSeparator
+    anchors.top: statusPanel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-left: 10
+    margin-right: 10
+
+  Panel
+    id: buttonsPanel
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 35
+    padding: 5
+
+    Button
+      id: collectButton
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      size: 140 28
+      margin-top: 3
+      @onClick: modules.game_dailyreward.collectReward()
+      !text: tr('Collect Reward')
+      font: verdana-10px-bold
+
+    ClassicButton43
+      !text: tr('Close')
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-bottom: 5
+      margin-right: 10
+      @onClick: modules.game_dailyreward.hide()

@@ -1,0 +1,13 @@
+<!-- Integration example: Add Reward button to inventory panel -->
+<!-- This code snippet shows how to integrate the Daily Reward button into the inventory UI -->
+<!-- Location: data/styles/40-inventory.otui -->
+
+      ClassicButton34
+        id: dailyRewardButtonz
+        text: Reward
+        text-offset: 1 0
+        anchors.left: questLogButtonz.right
+        anchors.top: skillsButtonz.bottom
+        margin-left: 4
+        margin-top: 2
+        @onClick: modules.game_dailyreward.toggle()

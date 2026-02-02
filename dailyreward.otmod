@@ -1,0 +1,12 @@
+Module
+  name: game_dailyreward
+  description: Daily Reward System
+  author: Silva Client
+  sandboxed: true
+  scripts: [ dailyreward ]
+  @onLoad: init()
+  @onUnload: terminate()
+  autoload: true
+  dependencies:
+    - game_interface
+    - client_topmenu
